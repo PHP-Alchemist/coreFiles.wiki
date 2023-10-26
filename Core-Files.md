@@ -1,0 +1,5 @@
+## Abstract
+These files are just a collection of files that I can use for projects. It started as a thought experiment.
+
+## Why?
+You're probably wondering why on earth I created something like this. That is a completely valid question. I love that PHP gives me the fluidity of a duck-type language, but thanks to frameworks like Symfony pushing the boundary into a more strongly typed language with all the benefits of dynamically typed. I spent many years with a foot in the C# .NET Core world, and while seeing the advantage to strongly-typed languages my preference was still for dynamic. I set-about the thought experiment of what would PHP be like with proper objects so I decided to write them for myself. This isn't needed; I just wanted to try, and I have enjoyed using them in my projects when I could.
