@@ -7,7 +7,7 @@ Collection is a proper indexed Array class
 
 
 * Full name: `\PHPAlchemist\Types\Collection`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractIndexedArray`](AbstractIndexedArray.md)
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractIndexedArray`](AbstractIndexedArray)
 * This class is marked as **final** and can't be subclassed
 * This class is a **Final class**
 
