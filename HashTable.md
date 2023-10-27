@@ -7,7 +7,7 @@ A proper HashTable (associative array) class for PHP
 
 
 * Full name: `\PHPAlchemist\Types\HashTable`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractAssociativeArray`](../Abstracts/AbstractAssociativeArray.md)
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractAssociativeArray`](AbstractAssociativeArray)
 * This class is marked as **final** and can't be subclassed
 * This class is a **Final class**
 

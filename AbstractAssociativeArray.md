@@ -1,30 +1,43 @@
+
 ***
 
-# Roll
+# AbstractAssociativeArray
 
-A Proper Generic List object for PHP
-
-
-
-* Full name: `\PHPAlchemist\Types\Roll`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractList`](../Abstracts/AbstractList.md)
-* This class is marked as **final** and can't be subclassed
-* This class is a **Final class**
+Abstract class for Associative Array (Objectified Array Class)
 
 
 
+* Full name: `\PHPAlchemist\Abstracts\AbstractAssociativeArray`
+* This class implements:
+[`\PHPAlchemist\Contracts\AssociativeArrayInterface`](AssociativeArrayInterface)
+* This class is an **Abstract class**
 
 
 
-## Inherited methods
+## Properties
 
 
-### offsetUnset
+### serializeVersion
 
-Offset to unset
+
 
 ```php
-public offsetUnset(mixed $offset): void
+public static $serializeVersion
+```
+
+
+
+* This property is **static**.
+
+
+***
+
+### readOnly
+
+
+
+```php
+protected bool $readOnly
 ```
 
 
@@ -32,28 +45,14 @@ public offsetUnset(mixed $offset): void
 
 
 
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$offset` | **mixed** | &lt;p&gt;<br />The offset to unset.<br />&lt;/p&gt; |
-
-
-
-**See Also:**
-
-* https://php.net/manual/en/arrayaccess.offsetunset.php - 
-
 ***
 
-### offsetset
+### position
 
 
 
 ```php
-public offsetset(mixed $offset, mixed $value): void
+protected int $position
 ```
 
 
@@ -61,26 +60,14 @@ public offsetset(mixed $offset, mixed $value): void
 
 
 
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$offset` | **mixed** |  |
-| `$value` | **mixed** |  |
-
-
-
-
 ***
 
-### rebalanceData
+### data
 
 
 
 ```php
-protected rebalanceData(): void
+protected array $data
 ```
 
 
@@ -88,19 +75,14 @@ protected rebalanceData(): void
 
 
 
-
-
-
-
-
 ***
 
-### isList
+### fixedSize
 
 
 
 ```php
-protected isList(): bool
+protected int $fixedSize
 ```
 
 
@@ -108,19 +90,17 @@ protected isList(): bool
 
 
 
-
-
-
-
-
 ***
+
+## Methods
+
 
 ### __construct
 
 
 
 ```php
-public __construct(array $data = [], bool $strict = true): mixed
+public __construct(array $data = [], mixed $readOnly = false, mixed $fixedSize = null): mixed
 ```
 
 
@@ -135,7 +115,107 @@ public __construct(array $data = [], bool $strict = true): mixed
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `$data` | **array** |  |
-| `$strict` | **bool** |  |
+| `$readOnly` | **mixed** |  |
+| `$fixedSize` | **mixed** |  |
+
+
+
+
+***
+
+### __serialize
+
+
+
+```php
+public __serialize(): array
+```
+
+
+
+
+
+
+
+
+
+
+
+***
+
+### __unserialize
+
+
+
+```php
+public __unserialize(array $data): void
+```
+
+
+
+
+
+
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$data` | **array** |  |
+
+
+
+
+***
+
+### add
+
+
+
+```php
+public add(string $key, mixed $value): $this
+```
+
+
+
+
+
+
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$key` | **string** |  |
+| `$value` | **mixed** |  |
+
+
+
+
+***
+
+### get
+
+
+
+```php
+public get(mixed $key): mixed
+```
+
+
+
+
+
+
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$key` | **mixed** |  |
 
 
 
@@ -144,7 +224,7 @@ public __construct(array $data = [], bool $strict = true): mixed
 
 ### count
 
-
+Get a count of the elements of the array
 
 ```php
 public count(): int
@@ -162,12 +242,12 @@ public count(): int
 
 ***
 
-### prev
+### delete
 
 
 
 ```php
-public prev(): void
+public delete(mixed $key): void
 ```
 
 
@@ -176,6 +256,12 @@ public prev(): void
 
 
 
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$key` | **mixed** |  |
 
 
 
@@ -208,12 +294,12 @@ public implode(string $glue = &#039; &#039;): \PHPAlchemist\Contracts\StringInte
 
 ***
 
-### __serialize
+### prev
 
-Build Array from data for serialization
+Move back to previous element
 
 ```php
-public __serialize(): array
+public prev(): void
 ```
 
 
@@ -224,31 +310,9 @@ public __serialize(): array
 
 
 
+**Return Value:**
 
-
-***
-
-### __unserialize
-
-Take Deserialized Array and populate object with that data
-
-```php
-public __unserialize(array $data): void
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$data` | **array** |  |
-
+Any returned value is ignored.
 
 
 
@@ -350,6 +414,35 @@ public offsetSet(mixed $offset, mixed $value): void
 **See Also:**
 
 * https://php.net/manual/en/arrayaccess.offsetset.php - 
+
+***
+
+### offsetUnset
+
+Offset to unset
+
+```php
+public offsetUnset(mixed $offset): void
+```
+
+
+
+
+
+
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$offset` | **mixed** | The offset to unset. |
+
+
+
+**See Also:**
+
+* https://php.net/manual/en/arrayaccess.offsetunset.php - 
 
 ***
 
@@ -464,7 +557,7 @@ Returns true on success or false on failure.
 
 ### rewind
 
-
+Rewind the Iterator to the first element
 
 ```php
 public rewind(): void
@@ -478,7 +571,14 @@ public rewind(): void
 
 
 
+**Return Value:**
 
+Any returned value is ignored.
+
+
+**See Also:**
+
+* https://php.net/manual/en/iterator.rewind.php - 
 
 ***
 
@@ -507,7 +607,7 @@ public getData(): array
 
 
 ```php
-public setData(array $data): \PHPAlchemist\Contracts\IndexedArrayInterface
+public setData(array $data): mixed
 ```
 
 
@@ -528,12 +628,92 @@ public setData(array $data): \PHPAlchemist\Contracts\IndexedArrayInterface
 
 ***
 
-### isStrict
+### getKeys
 
-
+Return an array of keys
 
 ```php
-public isStrict(): bool
+public getKeys(): array
+```
+
+
+
+
+
+
+
+
+
+
+
+***
+
+### getValues
+
+Return an array of values
+
+```php
+public getValues(): array
+```
+
+
+
+
+
+
+
+
+
+
+
+***
+
+### isReadOnly
+
+Is this HashTable readOnly?
+
+```php
+public isReadOnly(): bool
+```
+
+
+
+
+
+
+
+
+
+
+
+***
+
+### lockSize
+
+Locks HashTable to current size
+
+```php
+public lockSize(): $this
+```
+
+
+
+
+
+
+
+
+
+
+
+***
+
+### isFixedSize
+
+Determine if HashTable is of a fixed size
+
+```php
+public isFixedSize(): bool
 ```
 
 
@@ -579,7 +759,7 @@ protected validateKeys(array $dataSet): bool
 
 
 ```php
-protected validateKey(mixed $key): bool
+protected validateKey( $key): bool
 ```
 
 
@@ -593,211 +773,16 @@ protected validateKey(mixed $key): bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `$key` | **mixed** |  |
+| `$key` | **** |  |
 
 
 
 
 ***
 
-### merge
 
+## Inherited methods
 
-
-```php
-public merge(\PHPAlchemist\Contracts\IndexedArrayInterface|array $collection): void
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$collection` | **\PHPAlchemist\Contracts\IndexedArrayInterface&#124;array** |  |
-
-
-
-
-***
-
-### push
-
-
-
-```php
-public push(mixed $data): \PHPAlchemist\Contracts\IndexedArrayInterface
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$data` | **mixed** |  |
-
-
-
-
-***
-
-### add
-
-
-
-```php
-public add(mixed $data): \PHPAlchemist\Contracts\IndexedArrayInterface
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$data` | **mixed** |  |
-
-
-
-
-***
-
-### intersection
-
-Find intersection of this and another collection - I would really like to explore putting this into the
-CollectionInterface but for now  it's going to be a non-contracted function. I also REALLY would like to make a
-strict option that allows for type matching.
-
-```php
-public intersection(\PHPAlchemist\Types\Collection $secondCollection): \PHPAlchemist\Types\Collection
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$secondCollection` | **\PHPAlchemist\Types\Collection** |  |
-
-
-
-
-***
-
-### pop
-
-
-
-```php
-public pop(): mixed
-```
-
-
-
-
-
-
-
-
-
-
-
-***
-
-### get
-
-
-
-```php
-public get(mixed $key): mixed
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$key` | **mixed** |  |
-
-
-
-
-***
-
-### first
-
-Returns the first element of the collection
-
-```php
-public first(): mixed
-```
-
-
-
-
-
-
-
-
-
-
-
-***
-
-### toRoll
-
-Convert AbstractCollection to a AbstractList (Roll)
-
-```php
-public toRoll(\PHPAlchemist\Types\Collection $indexes = new Collection(),  $rollClass = Roll::class): \PHPAlchemist\Abstracts\AbstractList
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$indexes` | **\PHPAlchemist\Types\Collection** |  |
-| `$rollClass` | **** | Default: \PHPAlchemist\Type\Roll |
-
-
-
-
-***
 
 ### sumByKey
 

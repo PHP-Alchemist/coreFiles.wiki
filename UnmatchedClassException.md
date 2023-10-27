@@ -7,7 +7,7 @@ When a deserialized object doesn't match the deserializing class
 
 
 * Full name: `\PHPAlchemist\Exceptions\UnmatchedClassException`
-* Parent class: [`Exception`](../../Exception.md)
+* Parent class: [`Exception`](Exception)
 
 
 ## Constants

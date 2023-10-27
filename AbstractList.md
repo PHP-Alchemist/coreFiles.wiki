@@ -7,7 +7,7 @@ Abstract class for List (Roll) Objectified array class
 
 
 * Full name: `\PHPAlchemist\Abstracts\AbstractList`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractIndexedArray`](AbstractIndexedArray.md)
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractIndexedArray`](AbstractIndexedArray)
 * This class is an **Abstract class**
 
 

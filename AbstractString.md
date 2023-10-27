@@ -1,22 +1,42 @@
 ***
 
-# Twine
+# AbstractString
 
-Twine is a proper String class for PHP
-
-
-
-* Full name: `\PHPAlchemist\Types\Twine`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractString`](../Abstracts/AbstractString.md)
-* This class is marked as **final** and can't be subclassed
-* This class is a **Final class**
+Abstract class for String
 
 
 
+* Full name: `\PHPAlchemist\Abstracts\AbstractString`
+* This class implements:
+[`\PHPAlchemist\Contracts\StringInterface`](StringInterface)
+* This class is an **Abstract class**
+
+
+## Constants
+
+| Constant | Visibility | Type | Value |
+|:---------|:-----------|:-----|:------|
+|`BEGINNING_OF_STRING_POSITION`|public| |0|
+
+## Properties
+
+
+### value
 
 
 
-## Inherited methods
+```php
+protected $value
+```
+
+
+
+
+
+
+***
+
+## Methods
 
 
 ### __construct

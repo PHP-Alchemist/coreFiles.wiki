@@ -1,37 +1,20 @@
 ***
 
-# AbstractNumber
+# Double
 
-Abstract Class for Number classes
-
-
-
-* Full name: `\PHPAlchemist\Abstracts\AbstractNumber`
-* This class implements:
-[`\PHPAlchemist\Contracts\NumberInterface`](../Contracts/NumberInterface.md)
-* This class is an **Abstract class**
+A Floating point Class for PHP
 
 
 
-## Properties
-
-
-### data
-
-
-
-```php
-private int|float $data
-```
+* Full name: `\PHPAlchemist\Types\Double`
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractNumber`](AbstractNumber)
 
 
 
 
 
 
-***
-
-## Methods
+## Inherited methods
 
 
 ### __construct

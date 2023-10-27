@@ -1,20 +1,37 @@
 ***
 
-# Number
+# AbstractNumber
 
-A integer class for PHP
-
-
-
-* Full name: `\PHPAlchemist\Types\Number`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractNumber`](../Abstracts/AbstractNumber.md)
+Abstract Class for Number classes
 
 
 
+* Full name: `\PHPAlchemist\Abstracts\AbstractNumber`
+* This class implements:
+[`\PHPAlchemist\Contracts\NumberInterface`](NumberInterface)
+* This class is an **Abstract class**
 
 
 
-## Inherited methods
+## Properties
+
+
+### data
+
+
+
+```php
+private int|float $data
+```
+
+
+
+
+
+
+***
+
+## Methods
 
 
 ### __construct

@@ -1,13 +1,13 @@
 ***
 
-# Double
+# Number
 
-A Floating point Class for PHP
+A integer class for PHP
 
 
 
-* Full name: `\PHPAlchemist\Types\Double`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractNumber`](../Abstracts/AbstractNumber.md)
+* Full name: `\PHPAlchemist\Types\Number`
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractNumber`](AbstractNumber)
 
 
 

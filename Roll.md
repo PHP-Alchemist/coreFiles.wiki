@@ -1,42 +1,30 @@
 ***
 
-# AbstractIndexedArray
+# Roll
 
-Abstract class Collection (Objectified Array Class)
-
-
-
-* Full name: `\PHPAlchemist\Abstracts\AbstractIndexedArray`
-* This class implements:
-[`\PHPAlchemist\Contracts\IndexedArrayInterface`](../Contracts/IndexedArrayInterface.md)
-* This class is an **Abstract class**
+A Proper Generic List object for PHP
 
 
 
-## Properties
-
-
-### serializeVersion
-
-
-
-```php
-public static $serializeVersion
-```
+* Full name: `\PHPAlchemist\Types\Roll`
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractList`](AbstractList)
+* This class is marked as **final** and can't be subclassed
+* This class is a **Final class**
 
 
 
-* This property is **static**.
 
 
-***
 
-### strict
+## Inherited methods
 
 
+### offsetUnset
+
+Offset to unset
 
 ```php
-protected bool $strict
+public offsetUnset(mixed $offset): void
 ```
 
 
@@ -44,14 +32,28 @@ protected bool $strict
 
 
 
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$offset` | **mixed** | &lt;p&gt;<br />The offset to unset.<br />&lt;/p&gt; |
+
+
+
+**See Also:**
+
+* https://php.net/manual/en/arrayaccess.offsetunset.php - 
+
 ***
 
-### position
+### offsetset
 
 
 
 ```php
-protected int $position
+public offsetset(mixed $offset, mixed $value): void
 ```
 
 
@@ -59,14 +61,26 @@ protected int $position
 
 
 
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$offset` | **mixed** |  |
+| `$value` | **mixed** |  |
+
+
+
+
 ***
 
-### data
+### rebalanceData
 
 
 
 ```php
-protected array $data
+protected rebalanceData(): void
 ```
 
 
@@ -74,10 +88,32 @@ protected array $data
 
 
 
+
+
+
+
+
 ***
 
-## Methods
+### isList
 
+
+
+```php
+protected isList(): bool
+```
+
+
+
+
+
+
+
+
+
+
+
+***
 
 ### __construct
 
@@ -314,35 +350,6 @@ public offsetSet(mixed $offset, mixed $value): void
 **See Also:**
 
 * https://php.net/manual/en/arrayaccess.offsetset.php - 
-
-***
-
-### offsetUnset
-
-Offset to unset
-
-```php
-public offsetUnset(mixed $offset): void
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$offset` | **mixed** | &lt;p&gt;<br />The offset to unset.<br />&lt;/p&gt; |
-
-
-
-**See Also:**
-
-* https://php.net/manual/en/arrayaccess.offsetunset.php - 
 
 ***
 
@@ -791,10 +798,6 @@ public toRoll(\PHPAlchemist\Types\Collection $indexes = new Collection(),  $roll
 
 
 ***
-
-
-## Inherited methods
-
 
 ### sumByKey
 

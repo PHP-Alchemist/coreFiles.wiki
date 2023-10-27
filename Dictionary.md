@@ -7,7 +7,7 @@ A proper Dictionary (key-value) class for PHP
 
 
 * Full name: `\PHPAlchemist\Types\Dictionary`
-* Parent class: [`\PHPAlchemist\Abstracts\AbstractKeyValuePair`](../Abstracts/AbstractKeyValuePair.md)
+* Parent class: [`\PHPAlchemist\Abstracts\AbstractKeyValuePair`](AbstractKeyValuePair)
 * This class is marked as **final** and can't be subclassed
 * This class is a **Final class**
 

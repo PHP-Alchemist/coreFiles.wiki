@@ -7,7 +7,7 @@ When a HashTable has reached the fixed limit and an attempt to add data has been
 
 
 * Full name: `\PHPAlchemist\Exceptions\HashTableFullException`
-* Parent class: [`Exception`](../../Exception.md)
+* Parent class: [`Exception`](Exception)
 
 
 ## Constants
